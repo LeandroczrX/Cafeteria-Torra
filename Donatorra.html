@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dona Torra Café - Cardápio Vintage</title>
+<style>
+  /* Fonte vintage */
+  @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Roboto+Slab&display=swap');
+
+  body {
+    margin: 0;
+    background: #fdf6e3;
+    color: #5b4636;
+    font-family: 'Roboto Slab', serif;
+    line-height: 1.6;
+  }
+
+  header, nav, footer {
+    background-color: #8b5e3c;
+    color: #fdf6e3;
+    text-align: center;
+    padding: 1rem 0;
+  }
+
+  header h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    margin: 0.2rem 0 0.5rem;
+    text-shadow: 2px 2px #6d4c31;
+  }
+
+  header p {
+    font-style: italic;
+    font-weight: 600;
+    margin: 0 0 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  .logo {
+    display: block;
+    margin: 0 auto 1rem;
+    width: 120px;
+    height: auto;
+    border: 3px solid #5b4636;
+    border-radius: 50%;
+    box-shadow: 3px 3px 5px rgba(101, 75, 44, 0.6);
+  }
+
+  nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    max-width: 600px;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  nav a {
+    color: #fdf6e3;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+  }
+
+  nav a:hover, nav a:focus {
+    background-color: #6d4c31;
+  }
+
+  main {
+    max-width: 1100px;
+    margin: 2rem auto 4rem;
+    padding: 0 1rem;
+  }
+
+  h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5rem;
+    color: #6d4c31;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #6d4c31;
+    padding-bottom: 0.3rem;
+  }
+
+  h3 {
+    font-family: 'Roboto Slab', serif;
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: #7e5a35;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #bfa974;
+    padding-bottom: 0.2rem;
+  }
+
+  .cardapio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 1.5rem;
+  }
+
+  .cardapio-item {
+    background: #fff8e1;
+    border: 2px solid #bfa974;
+    border-radius: 10px;
+    box-shadow: 3px 3px 8px rgba(101, 75, 44, 0.3);
+    padding: 1rem;
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+
+  .cardapio-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 5px 7px 12px rgba(101, 75, 44, 0.6);
+  }
+
+  .cardapio-item img {
+    max-width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 0.8rem;
+    border: 1.5px solid #6d4c31;
+  }
+
+  .cardapio-item h4 {
+    margin: 0.5rem 0 0.3rem;
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.4rem;
+    color: #5b4636;
+  }
+
+  .cardapio-item p {
+    font-weight: 600;
+    color: #7e5a35;
+    font-size: 1.1rem;
+  }
+
+  .tabela-container {
+    overflow-x: auto;
+    margin: 1.5rem 0 2rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Roboto Slab', serif;
+    background-color: #fff8e1;
+    border: 2px solid #bfa974;
+    box-shadow: 3px 3px 8px rgba(101, 75, 44, 0.3);
+  }
+
+  thead {
+    background-color: #8b5e3c;
+    color: #fdf6e3;
+  }
+
+  th, td {
+    padding: 12px 15px;
+    border: 1px solid #bfa974;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: #f4ecd8;
+  }
+
+  footer {
+    background-color: #8b5e3c;
+    color: #fdf6e3;
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 1rem;
+  }
+
+  footer h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+  }
+
+  footer p, footer ul {
+    margin: 0.3rem 0;
+  }
+
+  footer ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  footer ul li a {
+    color: #fdf6e3;
+    text-decoration: none;
+    font-weight: 700;
+    border-bottom: 1px dotted #fdf6e3;
+  }
+
+  footer ul li a:hover {
+    color: #bfa974;
+    border-bottom-color: #bfa974;
+  }
+
+  @media (max-width: 480px) {
+    nav ul {
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .cardapio-item img {
+      height: 120px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="logo.png" alt="Logo da Cafeteria Dona Torra" class="logo" />
+  <h1>Dona Torra Café</h1>
+  <p>Sabor que apaixona o coração desde 1968</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#menu">Cardápio</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<main id="menu">
+  <h2>Nosso Cardápio</h2>
+
+  <!-- Cafés -->
+  <h3>Cafés</h3>
+  <div class="cardapio-grid">
+    <div class="cardapio-item">
+      <img src="expresso.png" alt="Expresso Clássico" />
+      <h4>Expresso Clássico</h4>
+      <p>R$ 8,00</p>
+    </div>
+    <div class="cardapio-item">
+      <img src="tradicional.avif" alt="Café Tradicional" />
+      <h4>Café Tradicional</h4>
+      <p>R$ 6,00</p>
+    </div>
+    <div class="cardapio-item">
+      <img src="leite.jpg" alt="Café com Leite" />
+      <h4>Café com Leite</h4>
+      <p>R$ 7,50</p>
+    </div>
+    <div class="cardapio-item">
+      <img src="latte.jpg" alt="Latte" />
+      <h4>Latte</h4>
+      <p>R$ 15,50</p>
+    </div>
+    <div class="cardapio-item">
+      <img src="mocha.webp" alt="Mocha Chocolate" />
+      <h4>Mocha Chocolate</h4>
+      <p>R$ 15,00</p>
+    </div>
+    <div class="cardapio-item">
+      <img src="americano.jpg" alt="Café Americano" />
+      <h4>Café Americano</h4>
+      <p>R$ 10,00</p>
+    </div>
+    <div class="cardapio-item">
+      <img src="macchiato.webp" alt="Macchiato" />
+      <h4>Macchiato</h4>
+      <p>R$ 14,50</p>
+    </div>
+    <div class="cardapio-item">
+      <img src="quente.jpg" alt="Chocolate Quente" />
+      <h4>Chocolate Quente</h4>
+      <p>R$ 15,00</p>
+    </div>
+  </div>
+
+  <!-- Tabela -->
+  <h3>Tabela de Preços — Cafés Especiais</h3>
+  <div class="tabela-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Bebida</th>
+          <th>Tamanho</th>
+          <th>Preço</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Expresso</td>
+          <td>Pequeno</td>
+          <td>R$ 8,00</td>
+        </tr>
+        <tr>
+          <td>Latte</td>
+          <td>Médio</td>
+          <td>R$ 15,50</td>
+        </tr>
+        <tr>
+          <td>Mocha</td>
+          <td>Grande</td>
+          <td>R$ 17,00</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Doces -->
+  <h3>Doces</h3>
+  <div class="cardapio-grid">
+    <div class="cardapio-item">
+      <img src="bolo.jpg" alt="Bolo" />
+      <h4>Bolo</h4>
+      <p>R$ 7,00</p>
+    </div>
+    <div class="cardapio-item">
+      <img src="morango.jpg" alt="Torta de Morango" />
+      <h4>Torta de Morango</h4>
+      <p>R$ 12,00</p>
+    </div>
+    <div class="cardapio-item">
+      <img src="limao.jpeg" alt="Torta de Limão" />
+      <h4>Torta de Limão</h4>
+      <p>R$ 10,00</p>
+    </div>
+    <div class="cardapio-item">
+      <img src="chocolatet.jpeg" alt="Torta de Chocolate" />
+      <h4>Torta de Chocolate</h4>
+      <p>R$ 10,00</p>
+    </div>
+    <div class="cardapio-item">
+      <img src="donuts.jpeg" alt="Donuts" />
+      <h4>Donuts</h4>
+      <p>R$ 10,00</p>
+    </div>
+    <div class="cardapio-item">
+      <img src="cookie.jpeg" alt="Cookie" />
+      <h4>Cookie</h4>
+      <p>R$ 5,00</p>
+    </div>
+    <div class="cardapio-item">
+      <img src="brownie.jpeg" alt="Brownie" />
+      <h4>Brownie</h4>
+      <p>R$ 8,00</p>
+    </div>
+  </div>
+
+  <!-- Salgados -->
+  <h3>Salgados</h3>
+  <div class="cardapio-grid">
+    <div class="cardapio-item">
+      <img src="queijo.jpg" alt="Pão de Queijo" />
+      <h4>Pão de Queijo</h4>
+      <p>R$ 4,00</p>
+    </div>
+    <div class="cardapio-item">
+      <img src="sanduiche.jpg" alt="Sanduíche" />
+      <h4>Sanduíche</h4>
+      <p>R$ 5,50</p>
+    </div>
+    <div class="cardapio-item">
+      <img src="frances.jpg" alt="Pão Francês" />
+      <h4>Pão Francês</h4>
+      <p>R$ 1,50</p>
+    </div>
+    <div class="cardapio-item">
+      <img src="italiano.jpeg" alt="Pão Italiano" />
+      <h4>Pão Italiano</h4>
+      <p>R$ 2,50</p>
+    </div>
+  </div>
+
+  <!-- Bebidas -->
+  <h3>Bebidas</h3>
+  <div class="cardapio-grid">
+    <div class="cardapio-item">
+      <img src="Milkshake.jpg" alt="Milkshake" />
+      <h4>Milkshake</h4>
+      <p>R$ 10,00</p>
+    </div>
+    <div class="cardapio-item">
+      <img src="suco.jpeg" alt="Suco Natural" />
+      <h4>Suco Natural</h4>
+      <p>R$ 8,50</p>
+    </div>
+    <div class="cardapio-item">
+      <img src="agua.jpeg" alt="Água" />
+      <h4>Água</h4>
+      <p>R$ 2,00</p>
+    </div>
+    <div class="cardapio-item">
+      <img src="refri.jpg" alt="Refrigerante" />
+      <h4>Refrigerante</h4>
+      <p>R$ 8,00</p>
+    </div>
+  </div>
+</main>
+
+<footer id="contato">
+  <h2>Contato</h2>
+  <p>📍 Rua dos Cafés, 123 - Centro, Cidade Sabor</p>
+  <p>📞 (11) 99999-0000</p>
+  <p>📧 atendimento@donatorra.com.br</p>
+  <ul>
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">Facebook</a></li>
+    <li><a href="#">WhatsApp</a></li>
+  </ul>
+  <p>&copy; 2025 Dona Torra Café. Todos os direitos reservados.</p>
+</footer>
+
+</body>
+</html>
+
